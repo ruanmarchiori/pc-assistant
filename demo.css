@@ -1,0 +1,93 @@
+/* Página da demonstração, em cima dos estilos do programa (styles.css). Segue a identidade do
+   cartão de visitas no modo escuro. */
+html, body { height: auto; min-height: 100%; overflow: auto; overflow-x: hidden; background: #0d1d2b; user-select: auto; }
+body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #f2f5f8; }
+
+.pagina-demo { width: 100%; max-width: 980px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 18px; }
+.barra-demo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.voltar { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 99px; color: #f2f5f8; text-decoration: none; font-size: .88rem; font-weight: 700; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); }
+.voltar:hover { background: rgba(255, 255, 255, .14); }
+.voltar:focus-visible { outline: 3px solid #ff5a36; outline-offset: 2px; }
+.selo-demo { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #ff5a36; }
+
+.cabeca h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 800; }
+.cabeca p { margin: 10px 0 0; max-width: 620px; font-size: 1rem; line-height: 1.5; color: #a3b3c2; }
+
+/* ===== A "tela do computador" onde o painel fica ===== */
+.tela {
+  position: relative; height: 480px; overflow: hidden; border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background:
+    radial-gradient(70% 90% at 12% 15%, rgba(59, 79, 224, .55), transparent 70%),
+    radial-gradient(70% 90% at 92% 88%, rgba(255, 90, 54, .42), transparent 70%),
+    #132a3d;
+  box-shadow: 0 22px 50px -20px rgba(0, 0, 0, .7);
+  touch-action: pan-y;
+}
+/* Navegador de fundo: mostra que a aba lateral deixa as guias livres */
+.navegador { position: absolute; inset: 14px 14px auto 14px; height: 170px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .1); pointer-events: none; }
+.guias { display: flex; gap: 6px; padding: 8px 10px 0; background: rgba(0, 0, 0, .25); }
+.guia { flex: 0 1 140px; min-width: 0; padding: 7px 10px; border-radius: 8px 8px 0 0; font-size: .7rem; color: #a3b3c2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(255, 255, 255, .05); }
+.guia.ativa { color: #f2f5f8; background: rgba(255, 255, 255, .13); }
+.linha-falsa { height: 9px; margin: 14px 14px 0; border-radius: 99px; background: rgba(255, 255, 255, .08); }
+.linha-falsa.curta { width: 45%; }
+
+/* O painel e a pílula ficam presos à área, não à janela do navegador */
+.tela .painel { position: absolute; z-index: 5; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.tela .pilula { position: absolute; inset: auto; z-index: 6; }
+body.modo-recolhido .tela .painel { display: none; }
+
+.dica-uso { margin: -6px 2px 0; font-size: .82rem; color: #a3b3c2; }
+.so-celular { display: none; }
+
+/* ===== O que ele faz ===== */
+.recursos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.recursos li { padding: 15px 16px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)); border: 1px solid rgba(255, 255, 255, .16); }
+.recursos b { display: block; margin-bottom: 3px; font-size: .95rem; font-weight: 700; }
+.recursos span { font-size: .85rem; line-height: 1.45; color: #a3b3c2; }
+.aviso-demo { margin: 0 2px; font-size: .8rem; line-height: 1.5; color: #a3b3c2; }
+
+/* Coisas do programa que não fazem sentido numa página */
+#seloMock, [data-acao="ocultar"], [data-acao="sair"] { display: none !important; }
+.campo:has(#cfgAbrirPasta) { display: none; }
+.campo:has(.js-power-real) { display: none; }
+
+/* ===== Celular: o painel vira uma coluna, porque foi feito para a tela do computador ===== */
+@media (max-width: 760px) {
+  .tela { height: auto; min-height: 620px; padding: 56px 8px 10px; }
+  .navegador { inset: 10px 10px auto 10px; height: 110px; }
+  .guia:nth-child(3) { display: none; }
+  .tela .painel { position: relative; height: auto; width: auto; left: auto; top: auto; touch-action: pan-y; cursor: default; padding: 10px 10px 10px; }
+  .topo { min-height: 26px; }
+  .conteudo { flex: none; }
+  .vista { height: auto; }
+  .cartoes { height: auto; grid-template-columns: 1fr; }
+  .cartao { gap: 8px; min-height: 104px; }
+  .btn-mini { width: 40px; height: 40px; }
+  .btn-redondo { width: 44px; height: 44px; }
+  .btn-icone { width: 44px; height: 32px; }
+  .mini-controles, .player-controles { gap: 10px; }
+  .aba { height: 40px; min-width: 42px; }
+  .abas { flex-wrap: nowrap; max-width: 100%; }
+  .aba.ativa span { font-size: 11.5px; }
+  .vista-cab { flex-wrap: wrap; }
+  .vista-cab h2 { flex-wrap: wrap; }
+  .grade-energia { grid-template-columns: repeat(2, 1fr); }
+  .player { flex-wrap: wrap; justify-content: flex-start; padding: 6px 4px; }
+  .foco { height: auto; flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; }
+  .foco-minutos { grid-template-columns: repeat(2, 1fr); }
+  .foco-botoes { flex-direction: row; }
+  .foco-botoes .btn { flex: 1; min-height: 44px; }
+  .campos { grid-template-columns: 1fr; }
+  .campo input[type="text"], .campo input[type="number"] { height: 40px; font-size: 16px; }
+  .aviso { white-space: normal; width: max-content; max-width: calc(100% - 20px); text-align: center; border-radius: 14px; bottom: 58px; }
+  .dialogo { position: fixed; z-index: 50; border-radius: 0; padding: 14px; }
+  .dialogo-caixa { width: 100%; max-width: 420px; grid-template-columns: auto 1fr; }
+  .dialogo-contagem { grid-column: 1 / -1; }
+  .menu { right: 0; }
+  .menu button { min-height: 42px; }
+  .recursos { grid-template-columns: 1fr; }
+  .so-pc { display: none; }
+  .so-celular { display: inline; }
+}
+@media (max-width: 380px) { .aba { min-width: 36px; padding: 0 7px; } .aba.ativa { padding: 0 9px; } }
