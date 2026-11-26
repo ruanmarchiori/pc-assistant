@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Assistente de PC | Demonstração</title>
-<meta name="description" content="Veja como funciona o Assistente de PC, um painel para Windows. Demonstração com dados fictícios.">
+<meta name="description" content="Veja como funciona o Assistente de PC, uma ilha no topo da tela do Windows com música, tarefas, foco, uso do Claude e comandos de voz. Demonstração com dados fictícios.">
 <meta name="theme-color" content="#0d1d2b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="ilha.css">
 <link rel="stylesheet" href="demo.css">
 </head>
 <body>
@@ -24,249 +24,108 @@
 
   <header class="cabeca">
     <h1>Assistente de PC</h1>
-    <p>Um painel compacto que fica sempre à mão no Windows, com música, foco, energia e Claude Code. Criei para o meu dia a dia. Pode mexer à vontade: aqui tudo é simulado.</p>
+    <p>Uma ilha no topo da tela do Windows, inspirada nas ilhas dinâmicas dos celulares. Fica pequena enquanto você trabalha e se abre com um clique, com música, tarefas, foco, uso do Claude e comandos de voz. Criei para o meu dia a dia. Pode mexer à vontade: aqui tudo é simulado.</p>
   </header>
 
-  <section class="tela" id="tela" aria-label="Demonstração do painel">
+  <section class="tela" id="tela" aria-label="Demonstração da ilha">
     <div class="navegador" aria-hidden="true">
       <div class="guias"><span class="guia ativa">Página de exemplo</span><span class="guia">Outra guia</span><span class="guia">Mais uma guia</span></div>
       <div class="linha-falsa"></div>
       <div class="linha-falsa curta"></div>
     </div>
-<div class="painel" id="painel">
+    <div class="janela-ilha" id="janela">
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol></svg>
+<div class="ilha" id="ilha" data-modo="repouso" data-borda="topo">
+  <span class="escuta-ponto" aria-hidden="true"></span>
+  <div class="compacta">
+    <span class="c-esq" id="cEsq"><svg class="ic"><use href="#i-music"/></svg></span>
+    <span class="c-dir" id="cDir"></span>
+  </div>
+  <div class="cheia" id="cheia" inert>
+    <header id="alca" title="Arraste para mudar de borda">
+      <nav aria-label="Seções">
+        <button class="aba ativa" data-aba="inicio" aria-label="Música e tarefas" title="Música e tarefas"><svg class="ic"><use href="#i-house"/></svg></button>
+        <button class="aba" data-aba="foco" aria-label="Foco" title="Foco"><svg class="ic"><use href="#i-timer"/></svg></button>
+        <button class="aba" data-aba="claude" aria-label="Uso do Claude" title="Uso do Claude"><svg class="ic"><use href="#i-sparkles"/></svg></button>
+      </nav>
+      <span class="data" id="data"></span>
+      <button class="escuta" id="escuta" aria-pressed="false" title="Liga e desliga a escuta pelo nome"><i></i><span id="escutaNome">Orion</span></button>
+      <button class="aba" id="fechar" aria-label="Recolher" title="Recolher"><svg class="ic"><use href="#i-chevron-up"/></svg></button>
+    </header>
 
-  <!-- Topo: data e hora + menu -->
-  <header class="topo" title="Clique duas vezes para recolher">
-    <span class="topo-lado">
-      <span class="selo-mock" id="seloMock" hidden>Dados de exemplo</span>
-    </span>
-    <span class="relogio" id="relogio">—</span>
-    <span class="topo-lado topo-dir">
-      <button class="btn-icone" id="btnMenu" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-ellipsis"/></svg></button>
-      <div class="menu" id="menu" role="menu" hidden>
-        <button role="menuitem" data-acao="recolher"><svg class="ic"><use href="#i-chevron-up"/></svg>Recolher no topo</button>
-        <button role="menuitem" data-acao="recolher-lateral"><svg class="ic ic-lado"><use href="#i-chevron-up"/></svg>Recolher na lateral</button>
-        <button role="menuitem" data-acao="ocultar"><svg class="ic"><use href="#i-x"/></svg>Ocultar painel <kbd id="menuAtalho"></kbd></button>
-        <button role="menuitem" data-acao="sair"><svg class="ic"><use href="#i-power"/></svg>Sair do assistente</button>
-      </div>
-    </span>
-  </header>
-
-  <main class="conteudo">
-
-    <!-- ===== Início: os três cartões ===== -->
-    <section class="vista" data-vista="inicio">
-      <div class="cartoes">
-        <article class="cartao cartao-claude" data-ir="inicio">
-          <div class="cartao-topo">
-            <span class="cartao-titulo">Claude Code</span>
-            <span class="claude-sessoes"><b id="claudeSessoes">0</b> <span id="claudeSessoesRot">sessões hoje</span></span>
-          </div>
-          <div class="uso-lista">
-            <div class="uso" id="usoSessao">
-              <div class="uso-linha"><span class="uso-rotulo">Sessão atual</span><b class="uso-pct">0%</b><span class="uso-quando"></span></div>
-              <div class="uso-barra"><i></i></div>
-            </div>
-            <div class="uso" id="usoSemana">
-              <div class="uso-linha"><span class="uso-rotulo">Esta semana</span><b class="uso-pct">0%</b><span class="uso-quando"></span></div>
-              <div class="uso-barra"><i></i></div>
-            </div>
-          </div>
-          <div class="cartao-base">
-            <span class="claude-status" id="claudeStatus"><i></i><b>Ocioso</b><span id="claudeProjeto"></span></span>
-            <p class="claude-pedido" id="claudePedido"></p>
-          </div>
-        </article>
-
-        <article class="cartao cartao-musica">
-          <div class="cartao-topo">
-            <span class="cartao-titulo">Música</span>
-            <span class="cartao-capa" id="musicaCapa"><svg class="ic"><use href="#i-music"/></svg></span>
-          </div>
-          <div class="cartao-base">
-            <strong class="cartao-grande cartao-faixa" id="musicaFaixa">Nada tocando</strong>
-            <span class="cartao-sub" id="musicaArtista">Abra um player de música</span>
-            <div class="mini-controles">
-              <button class="btn-mini" data-musica="anterior" aria-label="Anterior"><svg class="ic"><use href="#i-skip-back"/></svg></button>
-              <button class="btn-mini btn-mini-forte" data-musica="alternar" aria-label="Tocar ou pausar"><svg class="ic" id="musicaIcone"><use href="#i-play"/></svg></button>
-              <button class="btn-mini" data-musica="proxima" aria-label="Próxima"><svg class="ic"><use href="#i-skip-forward"/></svg></button>
-            </div>
-          </div>
-        </article>
-
-        <article class="cartao cartao-foco">
-          <div class="cartao-topo">
-            <span class="cartao-titulo">Foco</span>
-            <button class="btn-redondo" data-foco="alternar" aria-label="Iniciar ou pausar o foco"><svg class="ic" id="focoIcone"><use href="#i-play"/></svg></button>
-          </div>
-          <div class="cartao-base">
-            <strong class="cartao-grande" id="focoTempo">25:00</strong>
-            <span class="cartao-sub" id="focoSub">Pronto para começar</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== Energia ===== -->
-    <section class="vista" data-vista="energia" hidden>
-      <div class="vista-cab">
-        <h2>Energia <span class="selo selo-teste" id="energiaModo">Modo de teste: nada é executado</span></h2>
-        <label class="interruptor" title="Liga a execução real das ações de energia">
-          <input type="checkbox" class="js-power-real">
-          <span class="interruptor-trilho"><span></span></span>
-          Execução real
-        </label>
-      </div>
-      <div class="grade-energia">
-        <button class="btn-energia" data-energia="shutdown"><svg class="ic"><use href="#i-power-off"/></svg>Desligar</button>
-        <button class="btn-energia" data-energia="restart"><svg class="ic"><use href="#i-rotate-ccw"/></svg>Reiniciar</button>
-        <button class="btn-energia" data-energia="sleep"><svg class="ic"><use href="#i-moon"/></svg>Suspender</button>
-        <button class="btn-energia" data-energia="lock"><svg class="ic"><use href="#i-lock"/></svg>Bloquear</button>
-      </div>
-    </section>
-
-    <!-- ===== Música (tela cheia do painel) ===== -->
-    <section class="vista" data-vista="musica" hidden>
-      <div class="player">
-        <div class="player-capa" id="playerCapa"><svg class="ic"><use href="#i-music"/></svg></div>
-        <div class="player-info">
-          <span class="player-estado" id="playerEstado">Nada tocando</span>
-          <strong id="playerFaixa">Nada tocando</strong>
-          <span id="playerArtista">Abra um player de música</span>
-          <div class="player-controles">
-            <button class="btn-mini" data-musica="anterior" aria-label="Anterior"><svg class="ic"><use href="#i-skip-back"/></svg></button>
-            <button class="btn-mini btn-mini-forte" data-musica="alternar" aria-label="Tocar ou pausar"><svg class="ic" id="playerIcone"><use href="#i-play"/></svg></button>
-            <button class="btn-mini" data-musica="proxima" aria-label="Próxima"><svg class="ic"><use href="#i-skip-forward"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Foco ===== -->
-    <section class="vista" data-vista="foco" hidden>
-      <div class="foco">
-        <div>
-          <span class="foco-fase" id="focoFase">Foco · 25 min</span>
-          <strong class="foco-tempo" id="focoTempoGrande">25:00</strong>
-          <span class="foco-ciclos" id="focoCiclos">0 ciclos hoje</span>
-        </div>
-        <div class="foco-minutos">
-          <label class="campo">
-            <span>Foco (min)</span>
-            <input type="number" id="focoMinutos" data-fase="foco" min="1" max="180" step="1">
-          </label>
-          <label class="campo">
-            <span>Pausa (min)</span>
-            <input type="number" id="pausaMinutos" data-fase="pausa" min="1" max="60" step="1">
-          </label>
-        </div>
-        <div class="foco-botoes">
-          <button class="btn" data-foco="alternar"><svg class="ic"><use href="#i-play"/></svg><span id="focoBtnTexto">Iniciar</span></button>
-          <button class="btn btn-sutil" data-foco="reiniciar"><svg class="ic"><use href="#i-refresh-cw"/></svg>Reiniciar</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Configurações ===== -->
-    <section class="vista" data-vista="config" hidden>
-      <form id="formConfig" novalidate>
-        <div class="vista-cab">
-          <h2>Configurações</h2>
-          <button class="btn btn-compacto" type="submit">Salvar</button>
-        </div>
-        <div class="campos">
-          <label class="campo">
-            <span>Atalho global</span>
-            <input id="cfgAtalho" type="text" readonly title="Clique e aperte a combinação de teclas. Esc cancela.">
-          </label>
-          <label class="campo">
-            <span>Porta local</span>
-            <input id="cfgPorta" type="number" min="1024" max="65535" step="1">
-          </label>
-          <label class="campo">
-            <span>Limite diário de tokens (estimativa)</span>
-            <input id="cfgLimite" type="number" min="1000" step="1000">
-          </label>
-          <div class="campo">
-            <span>Tamanho do painel (px)</span>
-            <div class="campo-duplo">
-              <input id="cfgLargura" type="number" min="640" max="1100" step="1" aria-label="Largura">
-              <b>×</b>
-              <input id="cfgAltura" type="number" min="214" max="400" step="1" aria-label="Altura">
-            </div>
-          </div>
-          <div class="campo">
-            <span>Ações de energia</span>
-            <label class="interruptor" title="Liga a execução real das ações de energia">
-              <input type="checkbox" class="js-power-real">
-              <span class="interruptor-trilho"><span></span></span>
-              Execução real
-            </label>
-          </div>
-          <div class="campo">
-            <span>Pasta de dados</span>
-            <button class="btn btn-sutil btn-compacto" type="button" id="cfgAbrirPasta">Abrir pasta</button>
-          </div>
-        </div>
-      </form>
-    </section>
-  </main>
-
-  <!-- Barra de abas -->
-  <nav class="abas" aria-label="Seções">
-    <button class="aba ativa" data-aba="inicio"><svg class="ic"><use href="#i-house"/></svg><span>Início</span></button>
-    <button class="aba" data-aba="energia"><svg class="ic"><use href="#i-power"/></svg><span>Energia</span></button>
-    <button class="aba" data-aba="musica"><svg class="ic"><use href="#i-music"/></svg><span>Música</span></button>
-    <button class="aba" data-aba="foco"><svg class="ic"><use href="#i-timer"/></svg><span>Foco</span></button>
-    <button class="aba" data-aba="config"><svg class="ic"><use href="#i-settings"/></svg><span>Configurações</span></button>
-  </nav>
-
-  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
-  <div class="dica-borda" id="dicaBorda" aria-hidden="true"><svg class="ic"><use href="#i-chevron-up"/></svg>Solte para recolher</div>
-
-  <!-- Confirmação e contagem (energia) -->
-  <div class="dialogo" id="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitulo" hidden>
-    <div class="dialogo-caixa">
-      <span class="dialogo-icone" id="dlgIcone"><svg class="ic"><use href="#i-power-off"/></svg></span>
-      <div class="dialogo-texto">
-        <strong id="dlgTitulo">Desligar o PC?</strong>
-        <span id="dlgDescricao"></span>
-      </div>
-      <strong class="dialogo-contagem" id="dlgContagem" hidden>10</strong>
-      <div class="dialogo-botoes">
-        <button class="btn btn-sutil" id="dlgCancelar">Cancelar</button>
-        <button class="btn btn-perigo" id="dlgConfirmar">Desligar</button>
-      </div>
+    <div class="voz" id="voz" role="status" aria-live="polite" hidden></div>
+    <div class="confirma" id="confirma" role="alertdialog" aria-labelledby="cTitulo" hidden>
+      <div><strong id="cTitulo"></strong><span id="cTexto"></span></div>
+      <div class="c-botoes"><button id="cNao">Cancelar</button></div>
     </div>
+    <section data-vista="inicio" class="duas">
+      <div class="musica">
+        <div class="capa" id="capa"><svg class="ic"><use href="#i-music"/></svg></div>
+        <div class="m-info">
+          <strong id="faixa">Nada tocando</strong>
+          <span id="artista">Abra um player de música</span>
+          <div class="controles">
+            <button data-musica="anterior" aria-label="Anterior"><svg class="ic"><use href="#i-skip-back"/></svg></button>
+            <button data-musica="alternar" aria-label="Tocar ou pausar" class="forte"><svg class="ic" id="icoTocar"><use href="#i-play"/></svg></button>
+            <button data-musica="proxima" aria-label="Próxima"><svg class="ic"><use href="#i-skip-forward"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="tarefas">
+        <form id="formTarefa"><input id="novaTarefa" maxlength="80" placeholder="Nova tarefa…" aria-label="Nova tarefa" autocomplete="off"></form>
+        <ul id="lista"></ul>
+      </div>
+    </section>
+
+    <section data-vista="foco" class="foco" hidden>
+      <div class="f-esq">
+        <div class="fases"><button data-fase="foco" class="ativa">Foco</button><button data-fase="pausa">Pausa</button></div>
+        <strong id="tempo">25:00</strong>
+        <button class="comecar" id="comecar"><svg class="ic"><use href="#i-play"/></svg><span>Começar</span></button>
+      </div>
+      <div class="f-dir">
+        <div class="f-anel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle id="anel" cx="50" cy="50" r="44" pathLength="100"/></svg><span id="anelTxt">0%</span></div>
+        <div class="presets" id="presets"></div>
+      </div>
+    </section>
+
+    <section data-vista="claude" class="duas" hidden>
+      <div class="bloco"><span class="b-tit">Sessão atual</span><strong id="sPct">—</strong><div class="barra"><i id="sBarra"></i></div><span class="b-sub" id="sSub"></span></div>
+      <div class="bloco"><span class="b-tit">Esta semana</span><strong id="wPct">—</strong><div class="barra"><i id="wBarra"></i></div><span class="b-sub" id="wSub"></span></div>
+      <span class="b-atualizado" id="atualizado"></span>
+    </section>
   </div>
 </div>
-
-<!-- Painel recolhido no topo da tela: um clique traz de volta -->
-<button class="pilula" id="pilula" hidden aria-label="Abrir o assistente">
-  <span class="pilula-ponto" id="pilulaPonto"></span>
-  <span id="pilulaHora">--:--</span>
-  <span class="pilula-texto" id="pilulaTexto">Assistente</span>
-  <svg class="ic"><use href="#i-chevron-down"/></svg>
-</button>
+    </div>
   </section>
 
+  <div class="falas" aria-label="Simular comandos de voz">
+    <span>Simule o Orion:</span>
+    <button type="button" data-fala="chamar">“Ei, Orion”</button>
+    <button type="button" data-fala="spotify">“Orion, abrir Spotify”</button>
+    <button type="button" data-fala="pausar">“Orion, pausar música”</button>
+    <button type="button" data-fala="reiniciar">“Orion, reiniciar o PC”</button>
+  </div>
+
   <p class="dica-uso">
-    <span class="so-pc">Arraste o painel até a borda esquerda ou direita: ele vira uma aba fina e deixa as guias livres. Clique na aba para abrir.</span>
-    <span class="so-celular">Toque em ⋯ e em "Recolher na lateral" para ver a aba fina. No computador, basta arrastar até a borda.</span>
+    <span class="so-pc">Clique na ilha para abrir e tire o mouse para ela recolher. Arraste para os lados ou até uma lateral da tela.</span>
+    <span class="so-celular">Toque na ilha para abrir e toque fora para recolher. No computador, dá para arrastar até as laterais.</span>
   </p>
 
   <ul class="recursos">
     <li><b>Música</b><span>Mostra a faixa e controla o player em uso no Windows, como Spotify e YouTube.</span></li>
-    <li><b>Foco</b><span>Pomodoro com tempos editáveis, aviso ao terminar e contador de ciclos do dia.</span></li>
-    <li><b>Claude Code</b><span>Mostra o que o Claude está fazendo e o uso da conta na sessão e na semana.</span></li>
-    <li><b>Energia</b><span>Desligar, reiniciar, suspender e bloquear, com confirmação e tempo para cancelar.</span></li>
+    <li><b>Tarefas</b><span>Uma lista rápida do dia, sempre à mão no topo da tela.</span></li>
+    <li><b>Foco</b><span>Pomodoro com tempos prontos, progresso e aviso ao terminar.</span></li>
+    <li><b>Claude Code</b><span>Mostra o que o Claude está fazendo e o uso da conta, com dia e hora em que cada limite renova.</span></li>
+    <li><b>Voz</b><span>Chame "Orion" e peça para abrir o Spotify ou o Google, ou pausar a música. Sem o nome, ele ignora.</span></li>
+    <li><b>Energia por voz</b><span>Desligar, reiniciar e suspender com 10 segundos para cancelar.</span></li>
   </ul>
 
-  <p class="aviso-demo">Esta página é só uma demonstração, com dados fictícios. Ela não instala nada e não acessa o seu computador, e os botões não executam nenhuma ação de verdade.</p>
+  <p class="aviso-demo">Esta página é só uma demonstração, com dados fictícios. Ela não instala nada, não usa o microfone e não acessa o seu computador; os botões não executam nenhuma ação de verdade.</p>
 </div>
 
 <script src="icones.js"></script>
 <script src="ponte-demo.js"></script>
-<script src="app.js"></script>
+<script src="ilha.js"></script>
 </body>
 </html>
